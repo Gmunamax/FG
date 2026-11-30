@@ -16,11 +16,14 @@
 module;
 
 export module Night2:World;
+import :Assets;
 
 namespace Night2{
 
 	export struct World{
-
+		Assets::Door1 door1;
+		Assets::Door2 door2;
+		Assets::Door3 door3;
 	};
 
 }

@@ -15,34 +15,81 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 module;
 #include <FGengine/videoOutput/eventsPack.hpp>
+#include <FGengine/graphics/camera.hpp>
+#include <memory>
+#include <numbers>
 
 export module Night2:WorldFocus;
+import General;
 import :World;
+import :DoorFocus;
 
 using FGengine::VideoOutput::EventsPack;
+using General::FocusManager;
 
 namespace Night2::Focus{
 
 	export class World: public EventsPack{
 	public:
-		World(::Night2::World& world):
-			world{&world}
-		{}
+		World(::Night2::World& world, FocusManager& focusManager):
+			world{&world},
+			focusManager{&focusManager}
+		{
+			camera.SetRotation({90, 0, 0});
+		}
 
 		void Draw() override{
-
+			camera.Update();
 		}
 
 		void KeyPress(Key key) override{
+			switch(key){
+			using enum Key;
+			case Num1:
+				{
+					FGengine::Graphics::Camera camera;
+					camera.SetPosition({0.3, 1, 0});
+					camera.SetRotation({90, 0, 0});
+					focusManager->Enter(std::make_unique<Door>(*focusManager, world->door1, camera));
+				}
+				break;
 
+			case Num2:
+				{
+
+					FGengine::Graphics::Camera camera;
+					camera.SetPosition({0, 0, 0});
+					camera.SetRotation({90, 0, 180});
+					focusManager->Enter(std::make_unique<Door>(*focusManager, world->door2, camera));
+				}
+				break;
+
+			case Num3:
+				{
+					FGengine::Graphics::Camera camera;
+					camera.SetPosition({0, 0, 0});
+					camera.SetRotation({90, 0, -75});
+					focusManager->Enter(std::make_unique<Door>(*focusManager, world->door3, camera));
+				}
+				break;
+
+			default:
+				break;
+			}
 		}
 
 		void KeyRelease(Key key) override{
-
+			switch(key){
+			using enum Key;
+			default:
+				break;
+			}
 		}
 
 	private:
 		::Night2::World* world;
+		FocusManager* focusManager;
+		FGengine::Graphics::Camera camera;
 	};
 
 }

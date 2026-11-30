@@ -17,6 +17,7 @@ module;
 #include <FGengine/videoOutput/eventsPack.hpp>
 #include <FGengine/videoOutput/window.hpp>
 #include <FGengine/context.hpp>
+#include <memory>
 
 export module Night2;
 import :World;
@@ -51,10 +52,8 @@ namespace Night2{
 	private:
 		World world;
 
-		Focus::World worldFocus{world};
-
 		Window* win;
-		FocusManager focusManager{&worldFocus};
+		FocusManager focusManager{std::make_unique<Focus::World>(world, focusManager)};
 	};
 
 }

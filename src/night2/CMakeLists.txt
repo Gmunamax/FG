@@ -19,5 +19,7 @@ target_sources(FG PRIVATE
 	FILES
 		main.cppm
 		world.cppm
+		assets.cppm
 		focuses/world.cppm
+		focuses/door.cppm
 )
