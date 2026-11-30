@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 module;
 #include <array>
+#include <numbers>
 
 export module Night1:Assets;
 import Assets;
@@ -47,7 +48,13 @@ namespace Night1::Assets{
 		FusesBoard(): ::Assets::FusesBoard(fuses) {}
 	};
 
-	export using ::Assets::Door;
+	export class Door: public ::Assets::Door{
+	public:
+		Door():
+			::Assets::Door{{{0,3,0}, {0, 0, 90.0 * std::numbers::pi/180.0}}}
+		{}
+	};
+
 	export using ::Assets::Player;
 	export using ::Assets::TB1;
 

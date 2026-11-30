@@ -18,7 +18,6 @@ target_sources(FG PRIVATE
 	TYPE CXX_MODULES
 	FILES
 		main.cppm
-		door.cppm
 		tb1.cppm
 		breakersBoard.cppm
 		fusesBoard.cppm

@@ -25,15 +25,28 @@ namespace Models{
 
 	export class Door: public Model{
 	public:
-		Door(ObjectTransform transform):
-			Model(GetVertexes(), GetShader(), std::move(transform))
+		Door(bool visible, ObjectTransform transform):
+			Model(GetVertexes(), GetShader(), std::move(transform)),
+			visible{visible}
 		{}
+
+		void SetClosed(bool newState){
+			visible = newState;
+		}
+
+		void Draw(){
+			if(visible){
+				Model::Draw();
+			}
+		}
 
 	private:
 		static std::span<float> GetVertexes();
 		Shaders::BasicShader GetShader(){
 			return {1, 1, 0};
 		}
+
+		bool visible;
 	};
 
 }

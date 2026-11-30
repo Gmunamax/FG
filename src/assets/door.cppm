@@ -13,43 +13,43 @@
 // 
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
+module;
+#include <FGengine/graphics/properties/objectTransform.hpp>
+
 export module Assets:Door;
 import Logic;
-import Graphics;
+import Models;
+
+using FGengine::Graphics::ObjectTransform;
 
 namespace Assets{
 
 	export class Door{
 	public:
+		Door(ObjectTransform transform):
+			model{logic.GetClosed(), std::move(transform)}
+		{}
+
 		Logic::Door& GetLogic(){
 			return logic;
 		}
 
-		Graphics::Door& GetGraphics(){
+		Models::Door& GetGraphics(){
 			return model;
 		}
 
 		void SetClosed(bool newState){
-			if(newState == true){
-				logic.SetClosed(true);
-				visible = true;
-			}
-			else{
-				logic.SetClosed(false);
-				visible = false;
-			}
+			logic.SetClosed(newState);
+			model.SetClosed(newState);
 		}
 
 		void Update(){
-			if(visible){
-				model.Draw();
-			}
+			model.Draw();
 		}
 
 	private:
 		Logic::Door logic;
-		Graphics::Door model;
-		bool visible = logic.GetClosed();
+		Models::Door model;
 	};
 
 }
