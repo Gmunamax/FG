@@ -16,6 +16,7 @@
 module;
 #include <FGengine/videoOutput/eventsPack.hpp>
 #include <stack>
+#include <memory>
 
 export module General:FocusManager;
 
@@ -25,15 +26,15 @@ namespace General{
 
 	export class FocusManager{
 	public:
-		using Pack = EventsPack*;
+		using Pack = std::unique_ptr<EventsPack>;
 
 		FocusManager(Pack initialPack)
 		{
-			Enter(initialPack);
+			Enter(std::move(initialPack));
 		}
 
 		void Enter(Pack pack){
-			stack.push(pack);
+			stack.push(std::move(pack));
 		}
 
 		Pack& Get(){
