@@ -18,7 +18,6 @@ target_sources(FG PRIVATE
 	TYPE CXX_MODULES
 	FILES
 		main.cppm
-		focusManager.cppm
 		focuses/fusesBoard.cppm
 		focuses/breakersBoard.cppm
 		focuses/world.cppm

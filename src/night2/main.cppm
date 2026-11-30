@@ -15,37 +15,46 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 module;
 #include <FGengine/videoOutput/eventsPack.hpp>
-#include <stack>
+#include <FGengine/videoOutput/window.hpp>
+#include <FGengine/context.hpp>
 
-export module Night1:FocusManager;
+export module Night2;
+import :World;
+import :WorldFocus;
+import General;
 
-using FGengine::VideoOutput::EventsPack;
+using FGengine::VideoOutput::Window;
+using General::FocusManager;
 
-namespace Night1{
+namespace Night2{
 
-	class FocusManager{
+	export class Scene final: public FGengine::VideoOutput::EventsPack{
 	public:
-		using Pack = EventsPack*;
+		Scene(Window* win):
+			win{win}
+		{}
 
-		FocusManager(Pack initialPack)
-		{
-			Enter(initialPack);
+		void Draw() override {
+			FGengine::Graphics::Context::GetCurrentContext().GetCurrentWindowViewport().Clear();
+			focusManager.Get()->Draw();
+			win->Update();
 		}
 
-		void Enter(Pack pack){
-			stack.push(pack);
+		void KeyPress(Key key) override{
+			focusManager.Get()->KeyPress(key);
 		}
 
-		Pack& Get(){
-			return stack.top();
+		void KeyRelease(Key key) override{
+			focusManager.Get()->KeyRelease(key);
 		}
-
-		void Leave(){
-			stack.pop();
-		}
-
+		
 	private:
-		std::stack<Pack> stack;
+		World world;
+
+		Focus::World worldFocus{world};
+
+		Window* win;
+		FocusManager focusManager{&worldFocus};
 	};
 
 }

@@ -19,10 +19,11 @@ module;
 export module Night1:WorldFocus;
 import :BreakersBoard;
 import :FusesBoard;
-import :FocusManager;
+import General;
 import :World;
 
 using FGengine::VideoOutput::EventsPack;
+using General::FocusManager;
 
 namespace Night1::Focus{
 

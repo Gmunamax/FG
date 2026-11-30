@@ -18,12 +18,13 @@ module;
 #include <array>
 
 export module Night1:BreakersBoard;
-import :FocusManager;
+import General;
 import :World;
 import Logic;
 
 using FGengine::VideoOutput::EventsPack;
 using Logic::Lock;
+using General::FocusManager;
 
 namespace Night1::Focus{
 

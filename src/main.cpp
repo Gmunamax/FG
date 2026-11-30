@@ -17,7 +17,7 @@
 #include <FGengine/context.hpp>
 #include <FGengine/init.hpp>
 #include <FGengine/videoOutput/eventsWorker.hpp>
-import Night1;
+import Night2;
 #include <cstring>
 #include <memory>
 
@@ -25,7 +25,7 @@ void Program(){
 	FGengine::Window win{"FG", {800, 600}};
 	FGengine::Context ctx{win};
 	std::unique_ptr<FGengine::VideoOutput::EventsPack> scene;
-	scene = std::make_unique<Night1::Scene>(&win);
+	scene = std::make_unique<Night2::Scene>(&win);
 	FGengine::VideoOutput::EventsWorker eventsWorker{scene.get()};
 	eventsWorker.MainCycle();
 }

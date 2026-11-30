@@ -19,13 +19,14 @@ module;
 #include <FGengine/graphics/context.hpp>
 
 export module Night1;
-import :FocusManager;
+import General;
 import :BreakersBoard;
 import :FusesBoard;
 import :WorldFocus;
 import :World;
 
 using FGengine::VideoOutput::Window, FGengine::VideoOutput::EventsPack;
+using General::FocusManager;
 
 namespace Night1{
 
