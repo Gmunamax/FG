@@ -22,14 +22,14 @@ module;
 export module Models:Office;
 import Shaders;
 
-using FGengine::Graphics::Model;
+using FGengine::Graphics::Model, FGengine::Graphics::ObjectTransform;
 
 namespace Models{
 
 class Office: public Model{
 public:
-	Office():
-		Model{officeVertexes, GetShader()}
+	Office(ObjectTransform transform):
+		Model{officeVertexes, GetShader(), std::move(transform)}
 	{}
 
 private:

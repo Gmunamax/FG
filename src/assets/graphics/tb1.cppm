@@ -22,9 +22,9 @@ namespace Graphics{
 
 	export class TB1{
 	public:
-		TB1(){
-			tb1.SetPosition({0, 4, 0});
-		}
+		TB1():
+			tb1{{{0, 4, 0}}}
+		{}
 
 		void Draw(){
 			tb1.Draw();

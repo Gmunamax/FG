@@ -23,10 +23,9 @@ namespace Graphics{
 
 	export class Door{
 	public:
-		Door(){
-			door.SetPosition({0, 3, 0});
-			door.SetRotation({0, 0, 90.0 * std::numbers::pi/180.0});
-		}
+		Door():
+			door{{{0,3,0}, {0, 0, 90.0 * std::numbers::pi/180.0}}}
+		{}
 
 		void Draw(){
 			door.Draw();

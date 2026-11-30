@@ -29,7 +29,9 @@ namespace Models{
 
 	export class BreakersArray{
 	public:
-		BreakersArray(std::span<const bool, 10> breakersStates){
+		BreakersArray(std::span<const bool, 10> breakersStates, ObjectTransform transform):
+			transform{std::move(transform)}
+		{
 			for(std::size_t i = 0; i < 10; ++i){
 				this->breakers.at(i).SetActivated(breakersStates.at(i));
 			}
@@ -55,7 +57,7 @@ namespace Models{
 		class DefaultedModel: public Models::Breaker{
 		public:
 			DefaultedModel():
-				Models::Breaker(true)
+				Models::Breaker(true, {})
 			{}
 
 		};

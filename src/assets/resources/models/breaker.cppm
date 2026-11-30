@@ -26,7 +26,8 @@ namespace Models{
 
 	export class Breaker{
 	public:
-		Breaker(bool state)
+		Breaker(bool state, FGengine::Graphics::ObjectTransform transform):
+			transform{transform}
 		{
 			SetActivated(state);
 		};

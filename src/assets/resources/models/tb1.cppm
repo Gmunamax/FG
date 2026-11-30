@@ -20,14 +20,14 @@ module;
 export module Models:TB1;
 import Shaders;
 
-using FGengine::Graphics::Model;
+using FGengine::Graphics::Model, FGengine::Graphics::ObjectTransform;
 
 namespace Models{
 
 export class TB1: public Model{
 public:
-	TB1():
-		Model{GetModel(), GetShader()}
+	TB1(ObjectTransform transform):
+		Model{GetModel(), GetShader(), std::move(transform)}
 	{}
 
 private:

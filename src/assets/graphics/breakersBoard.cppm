@@ -25,10 +25,8 @@ namespace Graphics{
 	export class BreakersBoard{
 	public:
 		BreakersBoard(std::span<const bool, 10> breakersStates):
-			breakers{breakersStates}
-		{
-			breakers.GetTransform().SetPosition({0, 5, 0});
-		}
+			breakers{breakersStates, {{0, 5, 0}}}
+		{}
 
 		void Draw(){
 			breakers.Update();

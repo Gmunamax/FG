@@ -19,14 +19,14 @@ module;
 
 export module Models:Door;
 import Shaders;
-using FGengine::Graphics::Model;
+using FGengine::Graphics::Model, FGengine::Graphics::ObjectTransform;
 
 namespace Models{
 
 	export class Door: public Model{
 	public:
-		Door():
-			Model(GetVertexes(), GetShader())
+		Door(ObjectTransform transform):
+			Model(GetVertexes(), GetShader(), std::move(transform))
 		{}
 
 	private:
