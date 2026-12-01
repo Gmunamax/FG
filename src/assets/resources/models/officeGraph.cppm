@@ -26,13 +26,14 @@ namespace Models{
 class OfficeGraph{
 public:
 	enum LocationsEnum{
-		BehindTheFrontDoor = 0,
-		BehindTheFrontOfficeWall,
-		BehindTheSideDoor,
-		NearTheSideDoor,
-		HallwayNearTheFrontWall,
-		HallwayNearTheSideWall,
+		BehindFrontDoor = 0,
 		FarAway,
+		NearExit,
+		BehindBackDoor,
+		FarHall,
+		FarHallCorner,
+		FrontHall,
+		BehindSideDoor,
 		Null = -1
 	};
 
@@ -70,15 +71,14 @@ private:
 	};
 
 	static inline const std::vector<Location> locationsGraph{
-		{{2, 5, 1}, {BehindTheFrontOfficeWall}},
-		{{-4, 5, 1}, {HallwayNearTheFrontWall, BehindTheFrontDoor}},
-
-		// Locations below are just fillers for testing purposes
-		{{-5.5, -1, 1}, {NearTheSideDoor}},
-		{{-6, 2, 1}, {HallwayNearTheSideWall, BehindTheSideDoor}},
-		{{-5, 6, 1}, {FarAway, BehindTheFrontOfficeWall}},
-		{{-7, 4, 1}, {FarAway, NearTheSideDoor}},
-		{{-7, 6, 1}, {HallwayNearTheFrontWall, HallwayNearTheSideWall}}
+		{{0, 5, 0}, {FarAway, FrontHall}},
+		{{-1, 10, 0}, {NearExit, FarHall}},
+		{{1, 10, 0}, {BehindBackDoor, FarAway}},
+		{{0, -5, 0}, {NearExit}},
+		{{-3, 10, 0}, {FarAway, FarHallCorner}},
+		{{-5, 10, 0}, {FrontHall, FarHall}},
+		{{-5, 5, 0}, {BehindFrontDoor, BehindSideDoor}},
+		{{-7, 0, 0}, {FrontHall}}
 	};
 
 	PathFinder::Graph graph;
